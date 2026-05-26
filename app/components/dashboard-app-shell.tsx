@@ -47,8 +47,8 @@ function NavLinkEntry({
   const baseClasses =
     "flex min-h-10 items-center gap-2.5 no-underline rounded px-3 py-2 text-sm font-medium transition-colors";
   const toneClasses = active
-    ? "bg-[#edf5ff] text-[#0f62fe]"
-    : "text-[#525252] hover:bg-[#f4f4f4] hover:text-[#161616]";
+    ? "bg-[var(--cds-layer-selected)] text-[var(--cds-link-primary)]"
+    : "text-[var(--cds-text-secondary)] hover:bg-[var(--cds-layer-hover)] hover:text-[var(--cds-text-primary)]";
   const nestedClasses = nested ? "ml-5" : "";
   const tutorialClasses = tutorialPulse
     ? "relative z-[2] shadow-[0_0_0_2px_#0f62fe,0_4px_20px_rgba(15,98,254,0.25)] ring-0"
@@ -77,7 +77,7 @@ function NavGroupHeader({
 }) {
   return (
     <div
-      className="flex min-h-10 items-center gap-2.5 px-3 py-2 text-sm font-medium text-[#393939]"
+      className="flex min-h-10 items-center gap-2.5 px-3 py-2 text-sm font-medium text-[var(--cds-text-secondary)]"
       title={collapsed ? label : undefined}
     >
       <span className="inline-flex items-center">{icon}</span>
@@ -278,10 +278,10 @@ export default function DashboardAppShell({ children }: DashboardAppShellProps) 
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f4f4]">
+    <div className="min-h-screen bg-[var(--cds-background)] text-[var(--cds-text-primary)]">
       <div className="flex min-h-screen">
         <aside
-          className={`relative flex min-h-screen flex-shrink-0 flex-col gap-2 border-r border-[#e0e0e0] bg-white px-2 pb-2 pt-2.5 transition-[width] duration-200 ${
+          className={`relative flex min-h-screen flex-shrink-0 flex-col gap-2 border-r border-[var(--cds-border-subtle)] bg-[var(--cds-layer)] px-2 pb-2 pt-2.5 transition-[width] duration-200 ${
             isTutorialActive ? "z-[2]" : ""
           } ${collapsed ? "w-[72px]" : "w-[250px]"}`}
         >
@@ -291,7 +291,7 @@ export default function DashboardAppShell({ children }: DashboardAppShellProps) 
           <button
             type="button"
             onClick={() => setIsSearchOpen(true)}
-            className={`mx-1 mb-2 inline-flex h-9 items-center rounded border border-[#d0d0d0] bg-[#f4f4f4] px-2.5 text-left text-xs text-[#6f6f6f] ${
+            className={`mx-1 mb-2 inline-flex h-9 items-center rounded border border-[var(--cds-border-strong)] bg-[var(--cds-field)] px-2.5 text-left text-xs text-[var(--cds-text-secondary)] ${
               collapsed ? "w-9 justify-center px-0" : "w-auto justify-start"
             }`}
             title="Search"
@@ -394,7 +394,7 @@ export default function DashboardAppShell({ children }: DashboardAppShellProps) 
             />
           </nav>
           <button
-            className="mx-1 mt-auto inline-flex h-7 w-7 items-center justify-center self-start rounded-full border border-[#e0e0e0] bg-white text-[#525252]"
+            className="mx-1 mt-auto inline-flex h-7 w-7 items-center justify-center self-start rounded-full border border-[var(--cds-border-subtle)] bg-[var(--cds-layer)] text-[var(--cds-text-secondary)]"
             onClick={() => setCollapsed((prev) => !prev)}
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
@@ -409,11 +409,11 @@ export default function DashboardAppShell({ children }: DashboardAppShellProps) 
               aria-hidden
             />
           ) : null}
-          <header className="sticky top-0 z-50 flex min-h-12 items-center justify-between gap-4 border-b border-[#e0e0e0] bg-white px-5 py-2">
+          <header className="sticky top-0 z-50 flex min-h-12 items-center justify-between gap-4 border-b border-[var(--cds-border-subtle)] bg-[var(--cds-layer)] px-5 py-2">
             <div className="relative z-[2] min-w-0 flex-1">
               <div>
-                <p className="m-0 text-sm font-semibold text-[#161616]">OpenCost</p>
-                <p className="m-0 mt-0.5 text-xs text-[#6f6f6f]">
+                <p className="m-0 text-sm font-semibold text-[var(--cds-text-primary)]">OpenCost</p>
+                <p className="m-0 mt-0.5 text-xs text-[var(--cds-text-secondary)]">
                   Kubernetes and cloud cost intelligence
                 </p>
               </div>
